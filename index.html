@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<!-- saved from url=(0062)file:///C:/Users/fmbur/Downloads/ClauseMind_ModernDark_v7.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClauseMind — Negotiation Intelligence (Modern Dark — v7)</title>
+<style>
+  :root{
+    --bg:#0d1117;
+    --card:#161b22;
+    --text:#f1f5f9;
+    --muted:#94a3b8;
+    --accent:#3b82f6;
+    --accent2:#60a5fa;
+    --border:#1f2937;
+    --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444;
+    --shadow: 0 6px 26px rgba(0,0,0,.35);
+    --radius:14px;
+    --font:-apple-system,BlinkMacSystemFont,Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:linear-gradient(180deg,#0a0f14,#0d1117 40%,#0a0f14);color:var(--text);font-family:var(--font);line-height:1.55}
+  .wrap{max-width:1100px;margin:28px auto;padding:0 18px 80px}
+  .header{font-size:28px;font-weight:800;text-align:center;margin-bottom:18px;letter-spacing:.2px}
+
+  .panel{background:linear-gradient(180deg,#161b22,#131821);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+  .h{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-weight:750}
+  .h::after{content:"";flex:1;border-bottom:1px solid #1f2a37;opacity:.6}
+  .sub{margin-top:0;color:var(--muted);font-size:13px}
+
+  label{display:block;margin:6px 0 4px;font-weight:650}
+  .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  textarea{width:100%;border:1px solid #203044;border-radius:12px;padding:10px;background:#0b1220;color:var(--text)}
+  input[type=file]{display:none}
+  .file-btn{display:inline-block;background:linear-gradient(180deg,var(--accent2),var(--accent));color:#fff;font-weight:750;border:none;padding:10px 14px;border-radius:12px;cursor:pointer;box-shadow:0 8px 20px rgba(59,130,246,.25)}
+  .file-name{margin-left:10px;color:var(--muted)}
+  .btns{display:flex;gap:10px;margin-top:12px}
+  button{background:linear-gradient(180deg,var(--accent2),var(--accent));color:#fff;font-weight:750;border:none;padding:10px 14px;border-radius:12px;cursor:pointer;box-shadow:0 8px 20px rgba(59,130,246,.25)}
+  button.ghost{background:transparent;color:var(--text);border:1px solid #223048}
+  .notice{margin-top:10px;color:#fbbf24;font-size:13px;display:none}
+
+  /* sliders */
+  .slider-wrap{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+  input[type=range]{-webkit-appearance:none;width:100%;height:8px;background:linear-gradient(90deg,var(--accent) var(--val,50%),#203047 0);border-radius:999px;outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#e2e8f0;border:2px solid var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.5);cursor:pointer}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#e2e8f0;border:2px solid var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.5);cursor:pointer}
+  .pill{justify-self:end;background:#0b1325;border:1px solid #2c3f66;color:#c7d2fe;border-radius:999px;padding:4px 10px;font-weight:750;font-size:12px;min-width:36px;text-align:center;box-shadow:inset 0 0 12px rgba(59,130,246,.15)}
+
+  /* scale guide (collapsible) */
+  .guide-toggle{display:inline-flex;align-items:center;gap:8px;color:#c7d2fe;cursor:pointer;font-weight:750;margin-top:10px}
+  .guide{overflow:hidden;max-height:0;border:1px solid #223048;border-radius:12px;background:#0e172a;margin-top:10px;transition:max-height .5s ease}
+  .guide-inner{padding:12px}
+  .guide table{width:100%;border-collapse:collapse;font-size:13px}
+  .guide th,.guide td{border-bottom:1px solid #223048;padding:8px 6px;text-align:left}
+  .guide th{color:#e2e8f0}
+  .caret{transition:transform .3s ease}
+
+  /* Leverage progress bar */
+  .bar-wrap{background:#0b1426;border:1px solid #223048;border-radius:999px;height:22px;overflow:hidden}
+  .bar{height:100%;width:0%;background:linear-gradient(90deg,var(--bad),#f97316,var(--warn),#84cc16,var(--ok));transition:width 1s ease-in-out}
+  .score{font-size:18px;font-weight:900;text-align:center;margin-top:8px}
+  .legend{display:flex;gap:18px;align-items:center;justify-content:center;margin-top:6px;font-weight:650;color:#cbd5e1}
+  .dot{width:10px;height:10px;border-radius:999px;display:inline-block;margin-right:6px}
+  .dot.low{background:var(--bad)} .dot.mid{background:var(--warn)} .dot.high{background:var(--ok)}
+
+  /* table */
+  table{width:100%;border-collapse:collapse}
+  th,td{border-bottom:1px solid #223048;padding:10px 8px;vertical-align:top}
+  th{text-align:left;background:#0f1626;font-weight:800;color:#e2e8f0}
+  tr:nth-child(even){background:#121926}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid}
+  .badge.green{background:rgba(34,197,94,.12);color:#bbf7d0;border-color:#166534}
+  .badge.yellow{background:rgba(245,158,11,.12);color:#fde68a;border-color:#92400e}
+  .badge.red{background:rgba(239,68,68,.12);color:#fecaca;border-color:#7f1d1d}
+
+  /* transitions */
+  .fade-in{animation:fade .6s ease forwards}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">ClauseMind — Negotiation Intelligence</div>
+
+    <!-- Upload & Context -->
+    <section class="panel">
+      <h2 class="h">📥 Upload &amp; Context</h2>
+      <label for="file" class="file-btn">📂 Upload Contract (PDF)</label>
+      <input id="file" type="file" accept="application/pdf">
+      <span id="fileName" class="file-name">No file selected</span>
+      <div id="uploadNotice" class="notice" style="display: block;">Upload a PDF to enable Clause Map &amp; Negotiation Plan</div>
+
+      <div class="row" style="margin-top:14px">
+        <div>
+          <label>Time Pressure</label>
+          <p class="sub">How quickly must this deal close? Higher = less leverage</p>
+          <div class="slider-wrap">
+            <input id="urgency" type="range" min="1" max="5" value="3" style="--val: 50%;">
+            <span class="pill" id="urgVal">3</span>
+          </div>
+        </div>
+        <div>
+          <label>Trust</label>
+          <p class="sub">Higher trust enables smoother collaboration and concessions</p>
+          <div class="slider-wrap">
+            <input id="rel" type="range" min="1" max="5" value="3" style="--val: 50%;">
+            <span class="pill" id="relVal">3</span>
+          </div>
+        </div>
+        <div>
+          <label>Risk Appetite</label>
+          <p class="sub">Higher risk tolerance allows more assertive negotiation</p>
+          <div class="slider-wrap">
+            <input id="risk" type="range" min="1" max="5" value="3" style="--val: 50%;">
+            <span class="pill" id="riskVal">3</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible Scale Guide trigger -->
+      <div id="guideToggle" class="guide-toggle">
+        <svg class="caret" id="caret" width="12" height="12" viewBox="0 0 24 24" fill="none">
+          <path d="M6 9l6 6 6-6" stroke="#c7d2fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        ℹ️ View Scale Guide
+      </div>
+      <!-- Collapsible Scale Guide content -->
+      <div id="guide" class="guide">
+        <div class="guide-inner">
+          <table>
+            <thead>
+              <tr><th>Factor</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>Time Pressure</b></td>
+                <td>&gt; 30 days to close</td>
+                <td>14–30 days</td>
+                <td>7–14 days</td>
+                <td>3–7 days</td>
+                <td>&lt; 3 days</td>
+              </tr>
+              <tr>
+                <td><b>Trust</b></td>
+                <td>No prior deals</td>
+                <td>Limited history</td>
+                <td>Neutral relationship</td>
+                <td>Good collaboration</td>
+                <td>Strong partnership</td>
+              </tr>
+              <tr>
+                <td><b>Risk Appetite</b></td>
+                <td>Highly risk-averse</td>
+                <td>Cautious</td>
+                <td>Balanced</td>
+                <td>Open to risk</td>
+                <td>Risk-tolerant</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="btns">
+        <button id="analyze">Analyze</button>
+        <button id="clear" class="ghost">Clear</button>
+      </div>
+    </section>
+
+    <!-- Company context -->
+    <div id="company" class="sub" style="text-align:center; display:none;">
+      Analyzing Service Agreement between Orion Energy Corp. and GreenPeak Advisors
+    </div>
+
+    <!-- Leverage Index (progress bar) -->
+    <section class="panel">
+      <h2 class="h">📊 Leverage Index</h2>
+      <div class="bar-wrap"><div id="bar" class="bar"></div></div>
+      <div class="score" id="scoreText">-- / 100 — Balanced</div>
+      <div class="legend">
+        <span><i class="dot low"></i>Low (0–40)</span>
+        <span><i class="dot mid"></i>Balanced (41–70)</span>
+        <span><i class="dot high"></i>High (71–100)</span>
+      </div>
+      <div id="insight" class="sub" style="margin-top:10px"></div>
+    </section>
+
+    <!-- Clause Map (VISIBLE by default; placeholder text until upload+analyze) -->
+    <section class="panel" id="clausePanel">
+      <h2 class="h">⚖️ Clause Map — Negotiation Intelligence</h2>
+      <p id="clausePlaceholder" class="sub" style="margin-bottom:14px;font-style:italic;">
+        Upload a PDF and click <b>Analyze</b> to generate the Clause Map.
+      </p>
+      <table style="display:none;">
+        <thead>
+          <tr>
+            <th style="width:26%">Clause</th>
+            <th style="width:40%">Insight</th>
+            <th style="width:22%">Recommendation</th>
+            <th style="width:12%">Status</th>
+          </tr>
+        </thead>
+        <tbody id="clauseBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Negotiation Plan (VISIBLE by default; placeholder until upload+analyze) -->
+    <section class="panel" id="planPanel">
+      <h2 class="h">🧠 Negotiation Caution Plan</h2>
+      <div id="planPlaceholder" class="sub" style="font-style:italic;">
+        Upload a PDF and click <b>Analyze</b> to view the negotiation plan.
+      </div>
+      <div id="plan" style="display:none;"></div>
+    </section>
+
+    <!-- Feedback (hidden until analyze) -->
+    <section id="feedbackPanel" class="panel" style="display:none; margin-bottom:40px;">
+      <h2 class="h">💬 Feedback — Continuous Learning</h2>
+      <p class="sub">Help improve ClauseMind. Share corrections or context to refine future recommendations.</p>
+      <label>How accurate was this analysis? (1–5)</label>
+      <select id="rating" style="background:#0b1220;color:var(--text);border:1px solid #203044;border-radius:10px;padding:8px 10px;">
+        <option>5</option><option>4</option><option>3</option><option>2</option><option>1</option>
+      </select>
+      <p class="sub" style="margin-top:10px">Add feedback or corrections</p>
+      <textarea id="feedbackText" rows="3" placeholder="Example: Clause 4 should include a 12-month liability cap..."></textarea>
+      <div class="btns" style="margin-top:10px"><button id="submitFeedback">Submit Feedback</button></div>
+      <p id="feedbackMsg" class="sub"></p>
+    </section>
+
+    <p class="sub" style="text-align:center">ClauseMind — demo only. Front-end simulation; no data saved.</p>
+  </div>
+
+<script>
+  // Slider fill update
+  function updateFill(el){
+    const pct=((el.value-1)/4)*100;
+    el.style.setProperty('--val', pct + '%');
+  }
+  const sU=document.getElementById('urgency'), sR=document.getElementById('rel'), sK=document.getElementById('risk');
+  const pU=document.getElementById('urgVal'), pR=document.getElementById('relVal'), pK=document.getElementById('riskVal');
+  [sU,sR,sK].forEach(el=>{updateFill(el); el.addEventListener('input',()=>{updateFill(el); if(el===sU)pU.textContent=el.value; if(el===sR)pR.textContent=el.value; if(el===sK)pK.textContent=el.value;});});
+
+  // Collapsible Scale Guide
+  const guideToggle=document.getElementById('guideToggle');
+  const guide=document.getElementById('guide');
+  const caret=document.getElementById('caret');
+  guideToggle.addEventListener('click', ()=>{
+    const expanded = guide.style.maxHeight && guide.style.maxHeight !== '0px';
+    if(expanded){
+      guide.style.maxHeight = '0px'; caret.style.transform='rotate(0deg)';
+    }else{
+      guide.style.maxHeight = guide.scrollHeight + 'px'; caret.style.transform='rotate(180deg)';
+    }
+  });
+
+  // Upload tracking
+  let pdfUploaded=false;
+  const file=document.getElementById('file'), fileName=document.getElementById('fileName'), uploadNotice=document.getElementById('uploadNotice');
+  file.addEventListener('change',e=>{
+    const f=e.target.files[0];
+    pdfUploaded=!!f;
+    fileName.textContent = f ? f.name : 'No file selected';
+    uploadNotice.style.display = pdfUploaded ? 'none' : 'block';
+  });
+
+  // Progress bar logic + AI Insight
+  const bar=document.getElementById('bar');
+  const scoreText=document.getElementById('scoreText');
+  const insight=document.getElementById('insight');
+  function tierFromScore(s){ return s<=40?'Low': s<=70?'Balanced':'High'; }
+  function makeInsight(score){
+    const tier=tierFromScore(score);
+    if(tier==='High'){
+      return '🧠 AI Insight: Your client holds strong negotiation leverage. Push for favorable payment, clear IP, and capped liability.';
+    }else if(tier==='Balanced'){
+      return '🧠 AI Insight: Both parties have comparable leverage. Pursue reciprocal terms and clarify ambiguities.';
+    }else{
+      return '🧠 AI Insight: Your client has limited negotiation leverage. Focus on liability caps, exit terms, and narrowing scope.';
+    }
+  }
+  function computeLeverage(){
+    const U=+sU.value, R=+sR.value, K=+sK.value;
+    const P1=3, P4=3; // constants
+    const weighted = (25*P1 + 20*U + 20*R + 20*P4 + 15*K)/100; // 1..5
+    return Math.round(weighted*20); // 0..100
+  }
+  function animateBar(to){
+    const target = Math.max(0, Math.min(100, to));
+    bar.style.width = '0%';
+    void bar.offsetWidth; // reflow
+    bar.style.width = target + '%';
+  }
+
+  // Static Clause Map rows
+  const CLAUSES=[
+    ["Scope of Services — Monthly reporting with KPIs",
+     "85% match with firm precedents; slightly stricter than FMCG public contract norm (2023).",
+     "Keep structure; add “reasonable efforts” to prevent scope creep.",
+     "Cleared","green"],
+    ["Term & Termination — 90-day notice",
+     "Longer than firm (60 d) and public benchmark (60–75 d, Canada Procurement DB).",
+     "Adjust to 75 days to match market flexibility.",
+     "Review","yellow"],
+    ["Fees & Payment — Net 45 / 5% late fee",
+     "Slower than Net-30 common in FMCG & SaaS (PwC Legal Trends 2024).",
+     "Negotiate Net-30 or early-payment discount.",
+     "Negotiate","red"],
+    ["Confidentiality — 3-year mutual NDA post-term",
+     "Matches 94% of firm precedents and FMCG NDAs (Lexology 2023).",
+     "Accept as-is; no revision required.",
+     "Cleared","green"],
+    ["Limitation of Liability — Cap at 2× annual fees",
+     "Above firm norm (1×) and public norm (1–1.25×, SEC filings).",
+     "Propose 1.25× cap to balance and close faster.",
+     "Negotiate","red"],
+    ["Intellectual Property — Client retains ownership",
+     "Balanced but missing carve-out for pre-existing IP (80% of vendor contracts, TechCrunch Legal 2024).",
+     "Add license-back clause to reduce vendor pushback.",
+     "Review","yellow"],
+    ["Data Security & Privacy — CPPA compliance",
+     "Fully aligned with firm template and 2025 CPPA update.",
+     "No change required.",
+     "Cleared","green"],
+    ["Governing Law — Ontario, Canada",
+     "Consistent with firm precedent and CanLII 2023.",
+     "Retain as-is.",
+     "Cleared","green"],
+    ["Dispute Resolution — Arbitration in Toronto",
+     "Firm usually prefers mediation-first; arbitration is acceptable for >$250K public deals.",
+     "Keep arbitration but request joint-arbitrator selection.",
+     "Review","yellow"]
+  ];
+  function renderClauseMap(){
+    const table = document.querySelector('#clausePanel table');
+    const body=document.getElementById('clauseBody');
+    body.innerHTML='';
+    CLAUSES.forEach(([c,i,r,st,color])=>{
+      const tr=document.createElement('tr');
+      tr.innerHTML = `
+        <td><b>${c}</b></td>
+        <td>${i}</td>
+        <td>${r}</td>
+        <td><span class="badge ${color}">${st}</span></td>`;
+      body.appendChild(tr);
+    });
+    table.style.display='table'; // reveal table
+    document.getElementById('clausePlaceholder').style.display='none';
+  }
+
+  // Negotiation Caution Plan
+  const PLAN_HTML = `<ul style="margin:8px 0 0 18px">
+      <li><b>Focus on high-impact financial clauses</b> — Liability Cap (target 1.25×), IP Ownership, and Payment Terms (Net-30) — these drive the biggest commercial outcomes.</li>
+      <li><b>Leverage Index</b> indicates weaker market position and higher time pressure; frame proposals around industry fairness rather than power.</li>
+      <li><b>Avoid over-negotiating low-value clauses,</b> but use AI clause-ranking to flag any hidden risk before conceding.</li>
+      <li><b>Maintain a cooperative tone;</b> if counterparty delays or hard-bargains, escalate with data (public FMCG benchmarks) instead of pressure tactics.</li>
+    </ul>`;
+  function renderPlan(){
+    const plan=document.getElementById('plan');
+    plan.innerHTML = PLAN_HTML;
+    plan.style.display='block';
+    document.getElementById('planPlaceholder').style.display='none';
+  }
+
+  // Analyze click → compute, animate, reveal real content (only after upload)
+  const analyzeBtn=document.getElementById('analyze');
+  const clausePanel=document.getElementById('clausePanel');
+  const planPanel=document.getElementById('planPanel');
+  const company=document.getElementById('company');
+  analyzeBtn.addEventListener('click', ()=>{
+    const score = computeLeverage();
+    animateBar(score);
+    const tier = tierFromScore(score);
+    scoreText.textContent = `${score} / 100 — ${tier}`;
+    insight.textContent = makeInsight(score);
+
+    if(pdfUploaded){
+      renderClauseMap();
+      renderPlan();
+      clausePanel.classList.add('fade-in');
+      planPanel.classList.add('fade-in');
+      company.style.display='block';
+      uploadNotice.style.display='none';
+      document.getElementById('feedbackPanel').style.display='block';
+    }
+  });
+
+  // Feedback (pretend save, then fade message)
+  const feedbackText=document.getElementById('feedbackText'), feedbackMsg=document.getElementById('feedbackMsg');
+  document.getElementById('submitFeedback')?.addEventListener('click',()=>{
+    const txt=feedbackText.value.trim();
+    if(!txt){ feedbackMsg.textContent='Please add feedback text.'; return; }
+    feedbackMsg.textContent='✅ Feedback received — thank you!';
+    feedbackMsg.classList.remove('fade-in'); void feedbackMsg.offsetWidth; feedbackMsg.classList.add('fade-in');
+  });
+
+  // Clear → reset UI
+  document.getElementById('clear').addEventListener('click',()=>{
+    [sU,sR,sK].forEach(el=>{el.value=3; updateFill(el);});
+    pU.textContent=pR.textContent=pK.textContent='3';
+    file.value=''; pdfUploaded=false; fileName.textContent='No file selected';
+    company.style.display='none';
+    bar.style.width='0%'; scoreText.textContent='-- / 100 — Balanced'; insight.textContent='';
+    // restore placeholders
+    document.querySelector('#clausePanel table').style.display='none';
+    document.getElementById('clausePlaceholder').style.display='block';
+    document.getElementById('plan').style.display='none';
+    document.getElementById('planPlaceholder').style.display='block';
+    document.getElementById('feedbackPanel').style.display='none';
+    uploadNotice.style.display='block';
+    // collapse guide if open
+    guide.style.maxHeight = '0px'; caret.style.transform='rotate(0deg)';
+  });
+
+  // Init
+  uploadNotice.style.display='block';
+</script>
+
+
+</body></html>
